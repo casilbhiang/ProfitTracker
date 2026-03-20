@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CasilBhiang's Flip" />
+  <meta name="description" content="Track your Trading Card Game buys and sells — profit, loss, and gains at a glance." />
+  <title>CasilBhiang's Flip</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-top">
+      <div class="header-logo">
+        <div class="logo-icon">🃏</div>
+        <div>
+          <h1>CasilBhiang's Flip</h1>
+          <div class="header-subtitle">Buy · Sell · Profit</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ Dashboard Page ══ -->
+  <div class="page active" id="page-dashboard">
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+
+      <div class="stat-card" style="--stat-color: var(--accent-red)">
+        <div class="stat-icon">💸</div>
+        <div class="stat-label">Total Spent</div>
+        <div class="stat-value" id="stat-spent">$0.00</div>
+        <div class="stat-sub">All buy prices</div>
+      </div>
+
+      <div class="stat-card" style="--stat-color: var(--accent-blue)">
+        <div class="stat-icon">💰</div>
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-value" id="stat-revenue">$0.00</div>
+        <div class="stat-sub">All sell prices</div>
+      </div>
+
+      <div class="stat-card full-width" style="--stat-color: var(--accent-green)">
+        <div class="stat-icon">📈</div>
+        <div class="stat-label">Net Profit / Loss</div>
+        <div class="stat-value green" id="stat-profit">$0.00</div>
+        <div class="stat-sub">Across all completed sales</div>
+      </div>
+
+      <div class="stat-card" style="--stat-color: var(--accent-gold)">
+        <div class="stat-icon">🤝</div>
+        <div class="stat-label">Win Rate</div>
+        <div class="stat-value" id="stat-winrate">—</div>
+        <div class="stat-sub" id="stat-winrate-sub">0 / 0 sales</div>
+      </div>
+
+      <div class="stat-card" style="--stat-color: var(--accent-purple)">
+        <div class="stat-icon">🚀</div>
+        <div class="stat-label">Avg Gain %</div>
+        <div class="stat-value" id="stat-avggain">—</div>
+        <div class="stat-sub">Profitable sales only</div>
+      </div>
+
+      <div class="stat-card" style="--stat-color: var(--accent-gold)">
+        <div class="stat-icon">📦</div>
+        <div class="stat-label">Holding</div>
+        <div class="stat-value gold" id="stat-holding">$0.00</div>
+        <div class="stat-sub">Invested, not sold</div>
+      </div>
+
+      <div class="stat-card" style="--stat-color: var(--accent-blue)">
+        <div class="stat-icon">🃏</div>
+        <div class="stat-label">Total Cards</div>
+        <div class="stat-value" id="stat-cards">0</div>
+        <div class="stat-sub" id="stat-sold">0 sold</div>
+      </div>
+
+      <div class="stat-card" style="--stat-color: var(--accent-purple)">
+        <div class="stat-icon">⏱</div>
+        <div class="stat-label">Avg Hold Time</div>
+        <div class="stat-value" id="stat-avghold">—</div>
+        <div class="stat-sub">Days held before selling</div>
+      </div>
+
+      <div class="stat-card" style="--stat-color: var(--accent-blue)">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-label">Longest Hold</div>
+        <div class="stat-value" id="stat-maxhold">—</div>
+        <div class="stat-sub" id="stat-maxhold-name">—</div>
+      </div>
+
+    </div>
+
+    <!-- Recent Sales Activity -->
+    <div class="section-header">
+      <span class="section-title">Recent Sales</span>
+    </div>
+    <div class="bg-card" style="background: var(--bg-card); border:1px solid var(--border-light); border-radius: var(--radius); padding: 4px 16px;">
+      <div id="activity-list"></div>
+    </div>
+
+  </div>
+
+  <!-- ══ Cards / Entries Page ══ -->
+  <div class="page" id="page-cards">
+
+    <!-- Search -->
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search by card name…" autocomplete="off" />
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-row">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="sold">✓ Sold</button>
+      <button class="filter-chip" data-filter="holding">📦 Holding</button>
+    </div>
+
+    <!-- Entry list -->
+    <div class="card-list" id="entries-list"></div>
+
+  </div>
+
+</div><!-- /.app -->
+
+<!-- ── FAB ── -->
+<button class="fab" id="fab" onclick="openAddModal()" aria-label="Add card entry">＋</button>
+
+<!-- ── Tab Bar ── -->
+<nav class="tab-bar">
+  <button class="tab-btn active" id="tab-dashboard" onclick="switchTab('dashboard')">
+    <span class="tab-icon">📊</span>
+    Dashboard
+  </button>
+  <button class="tab-btn" id="tab-cards" onclick="switchTab('cards')">
+    <span class="tab-icon">🃏</span>
+    My Cards
+  </button>
+</nav>
+
+<!-- ── Add/Edit Modal ── -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-title">Add Card Entry</div>
+
+    <form id="entry-form">
+      <div class="form-group">
+        <label class="form-label" for="inp-name">Card Name *</label>
+        <input class="form-input" id="inp-name" type="text" placeholder="e.g. Charizard Base Set Holo" required autocomplete="off" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="inp-buy">Buy Price ($)</label>
+          <input class="form-input" id="inp-buy" type="number" step="0.01" min="0" placeholder="0.00" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inp-sold">Sold Price ($)</label>
+          <input class="form-input" id="inp-sold" type="number" step="0.01" min="0" placeholder="Leave blank if holding" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="inp-buydate">Buy Date</label>
+          <input class="form-input" id="inp-buydate" type="date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inp-solddate">Sell Date</label>
+          <input class="form-input" id="inp-solddate" type="date" placeholder="Leave blank if holding" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inp-qty">Quantity</label>
+        <input class="form-input" id="inp-qty" type="number" min="1" value="1" placeholder="1" />
+        <div class="form-hint">Number of copies of this card</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inp-notes">Notes (optional)</label>
+        <input class="form-input" id="inp-notes" type="text" placeholder="e.g. PSA 10, Shadowless, etc." autocomplete="off" />
+      </div>
+
+      <button type="submit" class="btn-primary">Save Entry</button>
+      <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── Delete Confirm ── -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑</div>
+    <div class="confirm-title">Delete Entry?</div>
+    <div class="confirm-sub">This action cannot be undone.</div>
+    <div class="confirm-btns">
+      <button class="confirm-btn confirm-cancel" onclick="closeConfirm()">Cancel</button>
+      <button class="confirm-btn confirm-delete" onclick="doDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast ── -->
+<div class="toast" id="toast"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
